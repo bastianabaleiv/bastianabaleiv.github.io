@@ -1,0 +1,32 @@
+project:
+  type: website
+  output-dir: _site
+
+execute:
+  freeze: auto
+
+website:
+  title: "bastian aballay's notes"
+  site-url: https://bastianabaleiv.github.io
+  description: "Things I learn, written while learning them"
+  navbar:
+    right:
+      - text: Español
+        href: es/index.qmd
+      - about.qmd
+      - icon: github
+        href: https://github.com/bastianabaleiv
+      - icon: rss
+        href: index.xml
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    code-copy: true
+    code-tools: true
+    code-overflow: wrap
+    highlight-style: github

@@ -1,0 +1,10 @@
+---
+title: "Hello"
+description: "What this blog is for"
+date: 2026-12-29
+categories: [meta]
+---
+
+[Leer en español](es.qmd)
+
+This is a blog for learning by explaining. Each post takes one idea and tries to explain it simply, in English and Spanish. More [about me](../../about.qmd).
