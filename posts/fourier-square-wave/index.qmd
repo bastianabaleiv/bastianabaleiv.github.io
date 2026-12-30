@@ -2,6 +2,8 @@
 title: "Building a square wave from sines"
 description: "A Fourier series, plotted with Matplotlib"
 date: 2026-12-30
+image: thumbnail.png
+image-alt: "A square wave and a sum of sines that approximates it"
 categories: [math, matplotlib]
 jupyter: python3
 ---
@@ -21,7 +23,7 @@ Each term is a faster and smaller sine than the one before. @fig-square-wave sho
 import matplotlib.pyplot as plt
 import numpy as np
 
-INK = "#808080"  # readable on both light and dark pages
+INK = "#373a3c"  # the text color of the page; styles.css inverts it in dark mode
 BLUE = "#2a78d6"
 
 x = np.linspace(-2 * np.pi, 2 * np.pi, 4001)

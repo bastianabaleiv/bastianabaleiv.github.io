@@ -2,6 +2,8 @@
 title: "Order and chaos in one line"
 description: "The logistic map, with sliders, plotted with Observable JS"
 date: 2026-12-30
+image: thumbnail.png
+image-alt: "A line that jumps up and down without a pattern"
 categories: [math, observable]
 ---
 
@@ -27,20 +29,15 @@ Plot.plot({
   height: 360,
   marginTop: 30,
   marginBottom: 45,
-  // Follow the colors of the page theme, also inside the tooltip
-  style: {
-    background: "transparent",
-    color: "inherit",
-    fontSize: "13px",
-    "--plot-background": "var(--bs-body-bg)"
-  },
+  // Follow the colors of the page theme
+  style: {background: "transparent", color: "inherit", fontSize: "13px"},
   x: {label: "step n", labelAnchor: "center"},
   y: {label: "xₙ", domain: [0, 1], grid: true},
   marks: [
     Plot.ruleY([0]),
     Plot.line(orbit, {x: "n", y: "x", stroke: "#2a78d6", strokeWidth: 2}),
     Plot.dot(orbit, {x: "n", y: "x", fill: "#2a78d6", r: 4}),
-    Plot.tip(orbit, Plot.pointerX({x: "n", y: "x"}))
+    Plot.tip(orbit, Plot.pointerX({x: "n", y: "x", fill: "var(--bs-body-bg)"}))
   ]
 })
 ```

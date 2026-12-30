@@ -4,4 +4,4 @@
 .venv/
 __pycache__/
 .ipynb_checkpoints/
-/_theme-lab/
+.DS_Store

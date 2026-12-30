@@ -2,6 +2,8 @@
 title: "A flat point that is not a minimum"
 description: "A saddle surface you can rotate, plotted with Plotly"
 date: 2026-12-30
+image: thumbnail.png
+image-alt: "A saddle-shaped surface, red at the top and blue at the bottom"
 categories: [math, plotly]
 jupyter: python3
 ---
@@ -21,7 +23,7 @@ import numpy as np
 import plotly.graph_objects as go
 from IPython.display import HTML
 
-INK = "#808080"  # readable on both light and dark pages
+INK = "#373a3c"  # the text color of the page; styles.css inverts it in dark mode
 
 t = np.linspace(-2, 2, 61)
 x, y = np.meshgrid(t, t)

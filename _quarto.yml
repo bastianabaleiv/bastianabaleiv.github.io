@@ -11,20 +11,21 @@ website:
   description: "Things I learn, written while learning them"
   navbar:
     right:
-      - about.qmd
+      - text: Blog
+        href: blog.qmd
       - icon: github
         href: https://github.com/bastianabaleiv
       - icon: rss
-        href: index.xml
+        href: blog.xml
 
 format:
   html:
     theme:
       light: cosmo
-      dark: darkly
+      dark: [cosmo, theme-dark.scss]
     css: styles.css
     toc: true
     code-copy: true
-    code-tools: true
+    code-fold: true
     code-overflow: wrap
-    highlight-style: github
+    highlight-style: a11y

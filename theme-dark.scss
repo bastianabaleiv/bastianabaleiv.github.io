@@ -1,0 +1,25 @@
+/*-- scss:defaults --*/
+
+// Dark version of cosmo. It is layered on top of cosmo in _quarto.yml, so it
+// only sets colors: fonts, sizes and spacing stay the same as in light mode.
+
+$body-bg: #212529;
+$body-color: #dee2e6;
+$link-color: #74b3f5;
+
+// Header and title banner
+$navbar-bg: #2b3035;
+$navbar-fg: #ced4da;
+$navbar-hl: #74b3f5;
+
+// Surfaces
+$code-block-bg: #2b3035;
+$card-bg: #2b3035;
+$card-cap-bg: #343a40;
+$input-bg: #2b3035;
+$input-color: $body-color;
+$dropdown-bg: #2b3035;
+$popover-bg: #2b3035;
+$border-color: #495057;
+$table-border-color: #495057;
+$text-muted: #adb5bd;

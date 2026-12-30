@@ -2,7 +2,9 @@
 title: "Hello"
 description: "What this blog is for"
 date: 2026-12-29
+image: thumbnail.png
+image-alt: "Lines of text"
 categories: [meta]
 ---
 
-This is a blog for learning by explaining. Each post takes one idea and tries to explain it simply. More [about me](../../about.qmd).
+This is a blog for learning by explaining. Each post takes one idea and tries to explain it simply. More [about me](../../index.qmd).

@@ -1,1 +1,19 @@
-/* css styles */
+/* Secondary text that Quarto makes too faint. Based on the text color of the
+   theme, so it works in light and dark mode. */
+figcaption,
+.blockquote,
+blockquote,
+.listing-date,
+.listing-category,
+.quarto-category {
+  color: rgba(var(--bs-body-color-rgb), 0.85) !important;
+  opacity: 1 !important;
+}
+
+/* Plots are drawn once, for light mode: dark labels on a transparent
+   background. In dark mode, swap light and dark but keep the hues. The path
+   matches images made by code and post previews called thumbnail.png, so give
+   photos another name. */
+body.quarto-dark :is(img[src*="/figure-html/"], img[src$="/thumbnail.png"], .plotly-graph-div) {
+  filter: invert(1) hue-rotate(180deg);
+}
