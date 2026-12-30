@@ -18,8 +18,15 @@ body.quarto-dark :is(img[src*="/figure-html/"], img[src$="/thumbnail.png"], .plo
   filter: invert(1) hue-rotate(180deg);
 }
 
-/* The jolla template centers everything on the home page. Bullet lists read
-   better left-aligned. */
-.quarto-about-jolla :is(ul, ol) {
-  text-align: left;
+/* Home page: a narrower photo column leaves more room for the text, and the
+   line under the name is the size of a paragraph. */
+@media (min-width: 992px) {
+  .quarto-about-trestles .about-entity {
+    flex-basis: 32% !important;
+  }
+}
+
+.quarto-about-trestles .subtitle {
+  font-size: 1rem;
+  font-weight: 400;
 }

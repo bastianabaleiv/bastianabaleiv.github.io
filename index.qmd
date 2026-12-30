@@ -1,10 +1,25 @@
 ---
 title: "Bastián Aballay"
+subtitle: |
+  Machine Learning Manager at [Mercado Ads](https://knowledgehub.academy.mercadoads.com/en/display-ads#why)\
+  I lead ML teams in retail media and programmatic advertising.
 image: images/profile.jpeg
 image-alt: "Bastián Aballay"
 about:
-  template: jolla
+  template: trestles
+  links:
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/bastianaballay
+    - icon: github
+      text: GitHub
+      href: https://github.com/bastianabaleiv
+    - icon: envelope
+      text: Email
+      href: mailto:bastian.aballayleiva@gmail.com
 toc: false
+grid:
+  body-width: 950px
 ---
 
 
