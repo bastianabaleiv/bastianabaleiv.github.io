@@ -1,0 +1,60 @@
+---
+title: "A flat point that is not a minimum"
+description: "A saddle surface you can rotate, plotted with Plotly"
+date: 2026-12-30
+categories: [math, plotly]
+jupyter: python3
+---
+
+At a minimum of a smooth function, the gradient is zero. The reverse is not true. Take
+
+$$
+f(x, y) = x^2 - y^2, \qquad \nabla f(x, y) = (2x,\, -2y).
+$$
+
+The gradient is zero at the origin, but the origin is neither a minimum nor a maximum. It is a **saddle point**: the surface goes up along $x$ and down along $y$. Drag @fig-saddle to rotate it, and hover to read values.
+
+```{python}
+#| label: fig-saddle
+#| fig-cap: "The surface $x^2 - y^2$. Red is above zero, blue is below, and the dot marks the saddle point."
+import numpy as np
+import plotly.graph_objects as go
+from IPython.display import HTML
+
+INK = "#808080"  # readable on both light and dark pages
+
+t = np.linspace(-2, 2, 61)
+x, y = np.meshgrid(t, t)
+
+axis = dict(color=INK, gridcolor=INK, zerolinecolor=INK, showbackground=False)
+
+fig = go.Figure()
+fig.add_surface(
+    x=t, y=t, z=x**2 - y**2, cmid=0,
+    colorscale=[[0, "#2a78d6"], [0.5, "#d9d9d6"], [1, "#e34948"]],
+    colorbar=dict(thickness=12, len=0.6),
+    hovertemplate="x = %{x:.2f}<br>y = %{y:.2f}<br>f = %{z:.2f}<extra></extra>",
+)
+fig.add_scatter3d(
+    x=[0], y=[0], z=[0], mode="markers",
+    marker=dict(size=5, color="#222222"),
+    hovertemplate="saddle point<extra></extra>", showlegend=False,
+)
+fig.update_layout(
+    height=520,
+    margin=dict(l=0, r=0, t=0, b=0),
+    paper_bgcolor="rgba(0,0,0,0)",
+    font=dict(color=INK),
+    scene=dict(
+        xaxis={**axis, "title": "x"},
+        yaxis={**axis, "title": "y"},
+        zaxis={**axis, "title": "f(x, y)"},
+        camera=dict(eye=dict(x=1.2, y=-2.1, z=1.0)),
+    ),
+)
+
+# fig.show() would load a second MathJax and break the equations on this page
+HTML(fig.to_html(full_html=False, include_plotlyjs="cdn", include_mathjax=False))
+```
+
+Following only the $x$ direction, the origin looks like the bottom of a valley. Following only $y$, it looks like the top of a hill. One direction is not enough to tell.

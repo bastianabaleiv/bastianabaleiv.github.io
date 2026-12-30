@@ -1,0 +1,13 @@
+[project]
+name = "blog"
+version = "0.1.0"
+description = "Python environment for the code in the blog posts"
+requires-python = ">=3.12"
+dependencies = [
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+    "plotly>=7.3.0",
+]
+
+[tool.uv]
+package = false

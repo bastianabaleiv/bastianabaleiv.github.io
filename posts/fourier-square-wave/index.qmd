@@ -1,0 +1,55 @@
+---
+title: "Building a square wave from sines"
+description: "A Fourier series, plotted with Matplotlib"
+date: 2026-12-30
+categories: [math, matplotlib]
+jupyter: python3
+---
+
+A square wave jumps between $-1$ and $1$. Sines are smooth, yet adding enough of them gets close to it:
+
+$$
+f_N(x) = \frac{4}{\pi} \sum_{k=1}^{N} \frac{\sin\big((2k - 1)\,x\big)}{2k - 1}
+$$
+
+Each term is a faster and smaller sine than the one before. @fig-square-wave shows the sum after 1, 3 and 15 terms.
+
+```{python}
+#| label: fig-square-wave
+#| fig-cap: "Partial sums of the Fourier series (blue) and the square wave they approach (gray)."
+#| fig-alt: "Three stacked plots of a square wave and its Fourier approximation. With more terms, the approximation gets flatter and steeper, but keeps a small overshoot next to each jump."
+import matplotlib.pyplot as plt
+import numpy as np
+
+INK = "#808080"  # readable on both light and dark pages
+BLUE = "#2a78d6"
+
+x = np.linspace(-2 * np.pi, 2 * np.pi, 4001)
+
+
+def partial_sum(x, terms):
+    odd = 2 * np.arange(1, terms + 1) - 1
+    return 4 / np.pi * (np.sin(np.outer(x, odd)) / odd).sum(axis=1)
+
+
+plt.rcParams.update({
+    "text.color": INK, "axes.labelcolor": INK, "axes.edgecolor": INK,
+    "xtick.color": INK, "ytick.color": INK, "font.size": 11,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "figure.facecolor": "none", "axes.facecolor": "none",
+    "savefig.facecolor": "none",
+})
+
+fig, axes = plt.subplots(3, 1, figsize=(8, 6.5), sharex=True, sharey=True)
+for ax, terms in zip(axes, [1, 3, 15]):
+    ax.plot(x, np.sign(np.sin(x)), color=INK, linewidth=1)
+    ax.plot(x, partial_sum(x, terms), color=BLUE, linewidth=2)
+    ax.set_title(f"N = {terms}", loc="left", fontsize=11)
+    ax.set_yticks([-1, 0, 1])
+axes[-1].set_xticks(np.pi * np.arange(-2, 3), ["−2π", "−π", "0", "π", "2π"])
+axes[-1].set_xlabel("x")
+fig.tight_layout()
+plt.show()
+```
+
+The flat parts get flatter and the jumps get steeper. The small overshoot next to each jump does not go away: it gets narrower, but its height settles at about 9% of the jump. This is the [Gibbs phenomenon](https://en.wikipedia.org/wiki/Gibbs_phenomenon).
