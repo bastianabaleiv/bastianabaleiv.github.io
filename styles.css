@@ -17,3 +17,9 @@ blockquote,
 body.quarto-dark :is(img[src*="/figure-html/"], img[src$="/thumbnail.png"], .plotly-graph-div) {
   filter: invert(1) hue-rotate(180deg);
 }
+
+/* The jolla template centers everything on the home page. Bullet lists read
+   better left-aligned. */
+.quarto-about-jolla :is(ul, ol) {
+  text-align: left;
+}
