@@ -36,6 +36,7 @@ PLACEHOLDER = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
 """
 
 SWITCHER = """
+<style>#theme-lab :is(button, select) { background: #fff; color: #000; }</style>
 <div id="theme-lab" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;gap:6px;
   align-items:center;padding:8px;border-radius:8px;background:#222;color:#fff;
   font:14px system-ui,sans-serif;box-shadow:0 2px 10px #0006">
