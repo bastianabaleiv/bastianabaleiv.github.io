@@ -27,7 +27,7 @@ I'm a data scientist turned machine learning manager, with an MSc in Industrial 
 
 These days I lead the ML teams for display and video advertising at Mercado Ads (Mercado Libre), from Viña del Mar, Chile.
 
-Most of the code I've written belongs to the companies I wrote it for, so you won't find it here. What I can share is what came of it:
+I've spent most of my career building machine learning inside companies. Here are some of the projects I'm proud of:
 
 - **Ad prediction and bidding:** started out designing click and conversion models (CTR, CVR) and automatic bidding at Mercado Ads, and now lead the teams working on those, plus user embeddings, audience building and budget distribution
 - **Generative AI:** led the ML work behind [GenAds](https://aws.amazon.com/solutions/case-studies/mercado-libre-mutt-data/), AI-generated ad banners for small sellers, built with other teams and external partners (7 countries, 90,000+ banners, 25% higher CTR than campaigns without it)
@@ -44,5 +44,3 @@ And some work that is out in the open:
 Now that AI makes it easier to ship an idea, I'm starting to build small projects just for fun, and I'll share them here.
 
 Away from the keyboard: art, literature, my dog, and learning to play the piano (a different kind of keyboard).
-
-Say hi on [LinkedIn](https://www.linkedin.com/in/bastianaballay).
